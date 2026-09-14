@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Perfil - ATENA</title>
+
+<link rel="stylesheet" href="style.css">
+
+
+<style>
+
+
+body{
+    background:#210736;
+}
+
+
+/* CONTAINER */
+
+.perfil-container{
+
+    width:90%;
+    max-width:900px;
+
+    margin:60px auto;
+
+}
+
+
+
+/* CARD PERFIL */
+
+.perfil-card{
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.25);
+
+}
+
+
+
+/* FOTO */
+
+.profile-picture{
+
+    width:170px;
+    height:170px;
+
+    margin:0 auto 25px;
+
+    border-radius:50%;
+
+    overflow:hidden;
+
+    border:5px solid #6867a8;
+
+}
+
+
+
+.profile-picture img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+
+
+/* TEXTOS */
+
+.perfil-card h2{
+
+    color:#440c4b;
+
+    font-size:35px;
+
+    margin-bottom:20px;
+
+}
+
+
+.perfil-card p{
+
+    color:#555;
+
+    font-size:18px;
+
+    margin:10px;
+
+}
+
+
+
+/* BOTÕES */
+
+
+.btn{
+
+    border:none;
+
+    padding:12px 25px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    color:white;
+
+    background:#6867a8;
+
+    transition:.3s;
+
+}
+
+
+
+.btn:hover{
+
+    background:#440c4b;
+
+    transform:translateY(-3px);
+
+}
+
+
+
+.logout{
+
+    background:#b71c1c;
+
+}
+
+
+.logout:hover{
+
+    background:#d32f2f;
+
+}
+
+
+
+
+/* MODAL */
+
+
+.modal{
+
+display:none;
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,.6);
+
+backdrop-filter:blur(5px);
+
+}
+
+
+
+.modal-content{
+
+background:white;
+
+width:90%;
+
+max-width:650px;
+
+padding:35px;
+
+margin:120px auto;
+
+border-radius:20px;
+
+text-align:center;
+
+}
+
+
+
+.close{
+
+float:right;
+
+font-size:30px;
+
+cursor:pointer;
+
+}
+
+
+
+/* AVATARES */
+
+
+.avatar-grid{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:20px;
+
+margin:30px 0;
+
+}
+
+
+
+.avatar-option{
+
+width:110px;
+
+height:110px;
+
+border-radius:50%;
+
+object-fit:cover;
+
+cursor:pointer;
+
+border:3px solid transparent;
+
+transition:.3s;
+
+}
+
+
+
+.avatar-option:hover{
+
+transform:scale(1.1);
+
+}
+
+
+
+.avatar-option.selected{
+
+border-color:#6867a8;
+
+transform:scale(1.1);
+
+}
+
+
+
+/* RESPONSIVO */
+
+
+@media(max-width:700px){
+
+.avatar-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+
+<a href="inicio.html" class="logo">
+ATENA
+</a>
+
+
+<nav>
+
+<ul>
+
+<li><a href="inicio.html">Início</a></li>
+<li><a href="historico.html">Histórico</a></li>
+<li><a href="Guia.html">Guia</a></li>
+<li><a href="perfil.html">Perfil</a></li>
+<li><a href="contato.html">Contato</a></li>
+
+</ul>
+
+</nav>
+
+
+</header>
+
+
+
+
+<main class="perfil-container">
+
+
+<div class="perfil-card">
+
+
+<div class="profile-picture">
+
+<img 
+id="current-avatar"
+src="imagem/macaco.jpg"
+alt="Avatar">
+
+</div>
+
+
+
+<button 
+class="btn"
+id="change-avatar-btn">
+
+Escolher avatar
+
+</button>
+
+
+
+<h2>
+Conta de Login
+</h2>
+
+
+
+<p id="user-name">
+Usuário: Atena
+</p>
+
+
+<p id="user-email">
+Email: atena@email.com
+</p>
+
+
+
+<button 
+class="btn logout"
+id="logout-btn">
+
+Logout
+
+</button>
+
+
+
+</div>
+
+
+</main>
+
+
+
+
+
+<!-- MODAL -->
+
+
+<div id="avatar-modal" class="modal">
+
+
+<div class="modal-content">
+
+
+<span class="close">
+&times;
+</span>
+
+
+
+<h2>
+Escolha seu avatar
+</h2>
+
+
+
+<div class="avatar-grid">
+
+
+<img src="" class="avatar-option">
+
+<img src="" class="avatar-option">
+
+<img src="" class="avatar-option">
+
+<img src="" class="avatar-option">
+
+
+</div>
+
+
+
+<button 
+id="save-avatar-btn"
+class="btn">
+
+Salvar
+
+</button>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+
+const avatar =
+document.getElementById("current-avatar");
+
+
+const modal =
+document.getElementById("avatar-modal");
+
+
+const abrir =
+document.getElementById("change-avatar-btn");
+
+
+const fechar =
+document.querySelector(".close");
+
+
+const salvar =
+document.getElementById("save-avatar-btn");
+
+
+const avatares =
+document.querySelectorAll(".avatar-option");
+
+
+
+let escolhido=null;
+
+
+
+// abrir modal
+
+abrir.onclick=()=>{
+
+modal.style.display="block";
+
+};
+
+
+
+
+// fechar
+
+fechar.onclick=()=>{
+
+modal.style.display="none";
+
+};
+
+
+
+window.onclick=(e)=>{
+
+if(e.target===modal){
+
+modal.style.display="none";
+
+}
+
+};
+
+
+
+
+// selecionar avatar
+
+avatares.forEach(img=>{
+
+
+img.onclick=()=>{
+
+
+avatares.forEach(a=>
+
+a.classList.remove("selected")
+
+);
+
+
+img.classList.add("selected");
+
+
+escolhido=img.src;
+
+
+};
+
+
+});
+
+
+
+
+// salvar
+
+
+salvar.onclick=()=>{
+
+
+if(escolhido){
+
+
+avatar.src=escolhido;
+
+
+localStorage.setItem(
+"userPhoto",
+escolhido
+);
+
+
+modal.style.display="none";
+
+
+}
+
+else{
+
+
+alert(
+"Escolha um avatar!"
+);
+
+
+}
+
+
+};
+
+
+
+// carregar avatar salvo
+
+
+const salvo=
+localStorage.getItem("userPhoto");
+
+
+if(salvo){
+
+avatar.src=salvo;
+
+}
+
+
+
+});
+
+
+</script>
+
+
+
+
+<footer class="footer">
+
+<div class="footer-container">
+
+
+<div class="footer-logo">
+
+<h2>ATENA</h2>
+
+<p>
+Aprendendo História de forma interativa.
+</p>
+
+</div>
+
+
+
+<div class="footer-links">
+
+<h3>Navegação</h3>
+
+<a href="inicio.html">Início</a>
+
+<a href="historico.html">historico</a>
+
+<a href="Guia.html">Guia</a>
+
+<a href="contato.html">Contato</a>
+
+</div>
+
+
+
+<div class="footer-info">
+
+<h3>Projeto</h3>
+
+<p>
+Plataforma educacional voltada ao ensino de História.
+</p>
+
+<p>
+© 2025 ATENA
+</p>
+
+</div>
+
+
+
+</div>
+
+</footer>
+
+
+
+</body>
+
+</html>
